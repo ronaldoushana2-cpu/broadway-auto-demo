@@ -2,388 +2,259 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Broadway Auto & AutoBody Repair sample website in Turlock, California. Explore automotive repair services and request an appointment.">
-  <title>Broadway Auto & AutoBody Repair | Turlock, CA</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --red: #e52b32;
-      --dark: #101114;
-      --panel: #191b20;
-      --muted: #a8abb3;
-      --white: #fff;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--dark);
-      color: var(--white);
-      font-family: 'DM Sans', sans-serif;
-    }
-    a { color: inherit; text-decoration: none; }
-    button, input, select, textarea { font: inherit; }
-    .demo-bar {
-      padding: 9px 16px;
-      text-align: center;
-      background: #292b30;
-      color: #ddd;
-      font-size: 12px;
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(16,17,20,.96);
-      border-bottom: 1px solid #292b30;
-    }
-    .nav {
-      max-width: 1150px;
-      margin: auto;
-      padding: 16px 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-    .logo {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 27px;
-      font-weight: 800;
-      line-height: .95;
-      text-transform: uppercase;
-    }
-    .logo span { color: var(--red); }
-    .nav-links { display: flex; align-items: center; gap: 25px; font-size: 13px; }
-    .nav-links a:hover { color: var(--red); }
-    .btn {
-      display: inline-block;
-      border: 0;
-      background: var(--red);
-      color: white;
-      padding: 14px 21px;
-      font-weight: 800;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: .2s;
-    }
-    .btn:hover { background: #c91f27; transform: translateY(-2px); }
-    .hero {
-      min-height: 570px;
-      display: flex;
-      align-items: center;
-      background:
-        linear-gradient(90deg, rgba(10,11,13,.96), rgba(10,11,13,.78), rgba(10,11,13,.2)),
-        url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1800&q=85') center/cover;
-    }
-    .hero-content { max-width: 1150px; width: 100%; margin: auto; padding: 80px 22px; }
-    .eyebrow {
-      color: var(--red);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-    h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; }
-    h1 { max-width: 700px; font-size: clamp(52px, 8vw, 88px); line-height: .94; margin: 18px 0; }
-    h1 span { color: var(--red); }
-    .hero p { color: #d0d0d0; max-width: 520px; line-height: 1.8; margin-bottom: 28px; }
-    .section { max-width: 1150px; margin: auto; padding: 85px 22px; }
-    .section-heading { max-width: 650px; margin-bottom: 35px; }
-    h2 { font-size: clamp(38px, 5vw, 55px); line-height: 1; margin: 12px 0; }
-    .section-heading p, .muted { color: var(--muted); line-height: 1.8; }
-    .services {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-    .service {
-      background: var(--panel);
-      border: 1px solid #2b2d33;
-      padding: 27px;
-      border-radius: 6px;
-    }
-    .service .number { color: var(--red); font-weight: 800; font-size: 13px; }
-    .service h3 { font-size: 27px; margin: 15px 0 8px; }
-    .service p { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0; }
-    .about {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 45px;
-    }
-    .about img { width: 100%; border-radius: 6px; display: block; }
-    .about p { color: var(--muted); line-height: 1.9; }
-    .appointment-wrap { background: #15171b; border-top: 1px solid #292b30; border-bottom: 1px solid #292b30; }
-    .appointment-grid {
-      display: grid;
-      grid-template-columns: .8fr 1.2fr;
-      gap: 45px;
-      align-items: start;
-    }
-    .form-card {
-      background: #202228;
-      border: 1px solid #33353c;
-      border-radius: 8px;
-      padding: 28px;
-    }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; }
-    .field.full { grid-column: 1 / -1; }
-    label { font-size: 12px; font-weight: 700; color: #e5e5e5; }
-    input, select, textarea {
-      width: 100%;
-      padding: 13px;
-      color: white;
-      background: #14161a;
-      border: 1px solid #3b3e46;
-      border-radius: 4px;
-      outline: none;
-    }
-    input:focus, select:focus, textarea:focus { border-color: var(--red); }
-    textarea { min-height: 110px; resize: vertical; }
-    select option { background: #14161a; }
-    .form-note { color: #aaa; font-size: 11px; line-height: 1.6; margin-top: 14px; }
-    .success {
-      display: none;
-      padding: 15px;
-      margin-top: 16px;
-      background: #26372b;
-      border: 1px solid #527b5c;
-      border-radius: 4px;
-      color: #d7f5dd;
-      line-height: 1.6;
-      font-size: 13px;
-    }
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-    .gallery img { width: 100%; height: 210px; object-fit: cover; border-radius: 5px; }
-    .contact-box {
-      background: var(--panel);
-      border: 1px solid #2b2d33;
-      border-radius: 6px;
-      padding: 30px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 25px;
-    }
-    .contact-box h3 { font-size: 25px; margin: 0 0 10px; }
-    .contact-box p { color: var(--muted); line-height: 1.8; margin: 5px 0; }
-    .contact-box a:not(.btn) { color: white; }
-    footer { border-top: 1px solid #292b30; padding: 28px 20px; text-align: center; color: #858891; font-size: 12px; }
-    .mobile-cta { display: none; }
-    @media(max-width: 760px) {
-      .nav { padding: 14px 17px; }
-      .nav-links { display: none; }
-      .hero { min-height: 530px; }
-      .hero-content { padding: 70px 22px; }
-      .services { grid-template-columns: 1fr 1fr; }
-      .about, .appointment-grid { grid-template-columns: 1fr; }
-      .gallery { grid-template-columns: 1fr 1fr; }
-      .gallery img { height: 155px; }
-      .contact-box { grid-template-columns: 1fr; }
-      .section { padding: 65px 20px; }
-      .mobile-cta {
-        display: block;
-        position: fixed;
-        z-index: 9;
-        bottom: 12px;
-        left: 12px;
-        right: 12px;
-        text-align: center;
-        box-shadow: 0 5px 25px #0009;
-      }
-      footer { padding-bottom: 85px; }
-    }
-    @media(max-width: 430px) {
-      .services { grid-template-columns: 1fr; }
-      .form-grid { grid-template-columns: 1fr; }
-      .field.full { grid-column: auto; }
-      .form-card { padding: 19px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Broadway Auto & AutoBody Repair in Turlock, CA. Explore automotive repair services, meet the team, and request an appointment.">
+<title>Broadway Auto & AutoBody Repair | Turlock CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{--yellow:#ffd21c;--black:#090909;--panel:#171717;--muted:#aaa;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--black);color:white;font-family:'DM Sans',sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+.demo{background:#292929;color:#ddd;text-align:center;padding:9px;font-size:11px;letter-spacing:1px}
+header{position:sticky;top:0;z-index:20;background:#090909f5;border-bottom:1px solid #303030}
+.nav{max-width:1180px;margin:auto;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo img{width:65px;height:65px;object-fit:contain}
+.logo strong{font-family:'Barlow Condensed';font-size:25px;line-height:1;text-transform:uppercase}
+.logo strong span{color:var(--yellow)}
+.links{display:flex;align-items:center;gap:23px;font-size:13px}
+.links a:hover{color:var(--yellow)}
+.btn{display:inline-block;background:var(--yellow);color:#080808;border:0;padding:14px 21px;border-radius:3px;font-weight:800;font-size:12px;letter-spacing:.5px;cursor:pointer;transition:.2s}
+.btn:hover{background:white;transform:translateY(-2px)}
+.hero{min-height:610px;display:flex;align-items:center;background:linear-gradient(90deg,#000e,#000a 55%,#0004),url('Cars.jpeg') center/cover}
+.wrap{max-width:1180px;margin:auto;width:100%;padding:85px 22px}
+.eyebrow{color:var(--yellow);font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase}
+h1{font-size:clamp(58px,9vw,100px);line-height:.9;margin:20px 0;max-width:750px}
+h1 span{color:var(--yellow)}
+.hero p{max-width:540px;color:#ddd;line-height:1.8;margin-bottom:30px}
+.section{max-width:1180px;margin:auto;padding:85px 22px}
+.heading{max-width:670px;margin-bottom:38px}
+h2{font-size:clamp(40px,6vw,60px);line-height:1;margin:12px 0}
+.heading p,.muted{color:var(--muted);line-height:1.8}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.service{background:var(--panel);border:1px solid #303030;border-top:3px solid var(--yellow);padding:27px;border-radius:4px}
+.service .num{color:var(--yellow);font-size:12px;font-weight:800}
+.service h3{font-size:27px;margin:14px 0 8px}
+.service p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.about img{width:100%;height:390px;object-fit:cover;border-radius:4px}
+.about p{color:var(--muted);line-height:1.9}
+.band{background:#131313;border-top:1px solid #292929;border-bottom:1px solid #292929}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.feature{padding:25px;background:#1c1c1c;border:1px solid #303030}
+.feature strong{display:block;color:var(--yellow);font-family:'Barlow Condensed';font-size:25px;margin-bottom:8px}
+.feature span{font-size:13px;color:#bbb;line-height:1.7}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.gallery figure{margin:0;background:#171717;border:1px solid #333;border-radius:4px;overflow:hidden}
+.gallery img{width:100%;height:240px;object-fit:cover;display:block;transition:transform .3s}
+.gallery figure:hover img{transform:scale(1.04)}
+.gallery figcaption{padding:13px;color:#ddd;font-size:12px}
+.appointment{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
+.form-card{background:#202020;border:1px solid #383838;border-radius:6px;padding:27px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:15px}
+.field.full{grid-column:1/-1}
+label{font-size:11px;font-weight:800;color:#ddd}
+input,select,textarea{width:100%;background:#101010;border:1px solid #444;color:white;padding:13px;border-radius:3px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--yellow)}
+textarea{min-height:110px;resize:vertical}
+.form-note{font-size:11px;color:#aaa;line-height:1.7}
+.success{display:none;margin-top:15px;padding:15px;background:#26372b;border:1px solid #527b5c;color:#d7f5dd;font-size:13px;line-height:1.7}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:25px;background:#171717;border:1px solid #333;padding:30px;border-radius:5px}
+.contact h3{font-size:27px;margin:0 0 10px}
+.contact p{color:#bbb;line-height:1.8}
+.contact a:not(.btn){color:var(--yellow)}
+.map{display:inline-block;margin-top:10px;border-bottom:1px solid var(--yellow);padding-bottom:4px;color:var(--yellow)}
+footer{text-align:center;padding:30px 20px;border-top:1px solid #333;color:#888;font-size:11px;line-height:1.8}
+.mobile{display:none}
+@media(max-width:760px){
+.nav{padding:10px 14px}.logo img{width:53px;height:53px}.logo strong{font-size:21px}
+.links{display:none}.hero{min-height:530px}.wrap{padding:65px 20px}
+.services{grid-template-columns:1fr 1fr}
+.about,.appointment{grid-template-columns:1fr}
+.gallery{grid-template-columns:1fr 1fr}
+.gallery img{height:170px}
+.features{grid-template-columns:1fr}
+.contact{grid-template-columns:1fr}
+.section{padding:65px 20px}
+.mobile{display:block;position:fixed;z-index:15;bottom:12px;left:12px;right:12px;text-align:center;box-shadow:0 4px 20px #0009}
+footer{padding-bottom:85px}
+}
+@media(max-width:430px){
+.services{grid-template-columns:1fr}
+.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.form-card{padding:18px}
+}
+</style>
 </head>
+
 <body>
+<div class="demo">UNOFFICIAL WEBSITE DEMO · CREATED FOR PRESENTATION</div>
 
-  <div class="demo-bar">UNOFFICIAL WEBSITE DEMO — CREATED FOR PRESENTATION PURPOSES</div>
+<header>
+<nav class="nav">
+<a class="logo" href="#home">
+<img src="Logo.jpeg" alt="Broadway Auto logo">
+<strong>BROADWAY <span>AUTO</span></strong>
+</a>
+<div class="links">
+<a href="#services">Services</a>
+<a href="#about">About</a>
+<a href="#gallery">Gallery</a>
+<a href="#contact">Contact</a>
+</div>
+<a class="btn" href="#appointment">REQUEST APPOINTMENT</a>
+</nav>
+</header>
 
-  <header>
-    <nav class="nav">
-      <a class="logo" href="#home">BROADWAY <span>AUTO</span></a>
-      <div class="nav-links">
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#contact">Contact</a>
-      </div>
-      <a class="btn" href="#appointment">REQUEST APPOINTMENT</a>
-    </nav>
-  </header>
+<main>
+<section class="hero" id="home">
+<div class="wrap">
+<div class="eyebrow">Automotive Repair · Turlock, California</div>
+<h1>YOUR CAR.<br>OUR <span>PRIORITY.</span></h1>
+<p>Explore automotive repair and auto body services in Turlock. Get in touch and request a visit through our convenient online appointment request.</p>
+<a class="btn" href="#appointment">REQUEST AN APPOINTMENT</a>
+</div>
+</section>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <div class="eyebrow">Automotive Repair · Turlock, California</div>
-        <h1>KEEP YOUR CAR<br>RUNNING <span>RIGHT.</span></h1>
-        <p>From everyday maintenance to automotive repairs, explore how Broadway Auto & AutoBody Repair could make your next visit easier.</p>
-        <a class="btn" href="#appointment">REQUEST AN APPOINTMENT</a>
-      </div>
-    </section>
+<section class="section" id="services">
+<div class="heading">
+<div class="eyebrow">What We Do</div>
+<h2>A LOOK AT OUR SERVICES</h2>
+<p>Explore the automotive services featured in this website preview. The shop should confirm its exact services before the official website goes live.</p>
+</div>
+<div class="services">
+<article class="service"><div class="num">01 / REPAIR</div><h3>General Repairs</h3><p>Automotive troubleshooting and common vehicle repairs.</p></article>
+<article class="service"><div class="num">02 / MAINTENANCE</div><h3>Oil Changes</h3><p>Routine oil and filter maintenance for your vehicle.</p></article>
+<article class="service"><div class="num">03 / BRAKES</div><h3>Brake Service</h3><p>Brake inspection and repair services.</p></article>
+<article class="service"><div class="num">04 / DIAGNOSTICS</div><h3>Diagnostics</h3><p>Help identifying potential mechanical and vehicle issues.</p></article>
+<article class="service"><div class="num">05 / BODY WORK</div><h3>Auto Body Repair</h3><p>Collision-related bodywork and vehicle appearance repairs.</p></article>
+<article class="service"><div class="num">06 / PAINT</div><h3>Paint Services</h3><p>Automotive paint and refinishing services.</p></article>
+</div>
+</section>
 
-    <section class="section" id="services">
-      <div class="section-heading">
-        <div class="eyebrow">What We Do</div>
-        <h2>Automotive Services</h2>
-        <p>Explore a selection of services to feature on the finished business website. Final services should be confirmed with the shop.</p>
-      </div>
-      <div class="services">
-        <article class="service"><div class="number">01 / REPAIR</div><h3>General Repairs</h3><p>Help with common vehicle problems and general automotive repairs.</p></article>
-        <article class="service"><div class="number">02 / MAINTENANCE</div><h3>Oil Changes</h3><p>Routine oil and filter maintenance to help keep your vehicle running smoothly.</p></article>
-        <article class="service"><div class="number">03 / BRAKES</div><h3>Brake Service</h3><p>Brake inspections and repair services to help keep you safe on the road.</p></article>
-        <article class="service"><div class="number">04 / DIAGNOSTICS</div><h3>Diagnostics</h3><p>Vehicle troubleshooting to help identify potential mechanical issues.</p></article>
-        <article class="service"><div class="number">05 / BODY WORK</div><h3>Auto Body Repair</h3><p>Collision-related bodywork and vehicle appearance repairs.</p></article>
-        <article class="service"><div class="number">06 / PAINT</div><h3>Paint Services</h3><p>Automotive paint and refinishing services. Confirm availability with the shop.</p></article>
-      </div>
-    </section>
+<section class="band" id="about">
+<div class="section about">
+<div>
+<div class="eyebrow">About Broadway Auto</div>
+<h2>THE PEOPLE BEHIND THE REPAIR</h2>
+<p>Get to know the team behind Broadway Auto & AutoBody Repair. This section can be updated with the shop's story, experience, and other details approved by the owner.</p>
+<a class="btn" href="#contact">CONTACT THE SHOP</a>
+</div>
+<img src="Team.jpeg" alt="Broadway Auto team">
+</div>
+</section>
 
-    <section class="section about" id="about">
-      <div>
-        <div class="eyebrow">About The Shop</div>
-        <h2>YOUR LOCAL AUTO SHOP</h2>
-        <p>This section introduces the shop, its team, and its experience. The final version can include the owner's story, years in business, certifications, and other details after they are confirmed.</p>
-        <a class="btn" href="#contact">CONTACT THE SHOP</a>
-      </div>
-      <img src="https://images.unsplash.com/photo-1632823471565-1ecdf5c7c4c3?auto=format&fit=crop&w=1000&q=85" alt="Automotive mechanic working on a vehicle">
-    </section>
+<section class="section">
+<div class="heading">
+<div class="eyebrow">The Customer Experience</div>
+<h2>MADE TO BE SIMPLE</h2>
+</div>
+<div class="features">
+<div class="feature"><strong>01 · GET IN TOUCH</strong><span>Customers can call or email the shop directly.</span></div>
+<div class="feature"><strong>02 · REQUEST A VISIT</strong><span>Send vehicle details and a preferred appointment date.</span></div>
+<div class="feature"><strong>03 · CONFIRM AVAILABILITY</strong><span>The shop contacts the customer to confirm or suggest another date.</span></div>
+</div>
+</section>
 
-    <section class="appointment-wrap" id="appointment">
-      <div class="section appointment-grid">
-        <div>
-          <div class="eyebrow">Get Started</div>
-          <h2>REQUEST AN APPOINTMENT</h2>
-          <p class="muted">Tell us a little about your vehicle and what it needs. This demo form shows how customers could request an appointment online.</p>
-          <p class="muted">Submitting this sample form will not book an appointment or contact the shop.</p>
-        </div>
+<section class="band" id="appointment">
+<div class="section appointment">
+<div>
+<div class="eyebrow">Get Started</div>
+<h2>REQUEST AN APPOINTMENT</h2>
+<p class="muted">Tell us about your vehicle and the service you need. A preferred date is a request only and is not a confirmed booking.</p>
+<p class="muted">The shop would contact you to confirm availability or offer another date.</p>
+</div>
+<form class="form-card" id="appointmentForm">
+<div class="form-grid">
+<div class="field"><label for="name">YOUR NAME *</label><input id="name" name="name" placeholder="Full name" required></div>
+<div class="field"><label for="phone">PHONE NUMBER *</label><input id="phone" name="phone" type="tel" placeholder="Your phone number" required></div>
+<div class="field"><label for="year">VEHICLE YEAR *</label><input id="year" name="year" placeholder="Example: 2018" required></div>
+<div class="field"><label for="make">MAKE & MODEL *</label><input id="make" name="make" placeholder="Example: Toyota Camry" required></div>
+<div class="field full"><label for="service">SERVICE NEEDED *</label>
+<select id="service" name="service" required>
+<option value="">Choose a service</option>
+<option>General Repair</option><option>Oil Change</option><option>Brake Service</option><option>Diagnostics</option><option>Auto Body Repair</option><option>Paint Services</option><option>Other / Not Sure</option>
+</select></div>
+<div class="field full"><label for="date">PREFERRED APPOINTMENT DATE</label><input id="date" name="date" type="date"></div>
+<div class="field full"><label for="message">HOW CAN WE HELP?</label><textarea id="message" name="message" placeholder="Describe the issue or service you need..."></textarea></div>
+</div>
+<button class="btn" style="width:100%" type="submit">SEND APPOINTMENT REQUEST</button>
+<div class="success" id="success" role="status"><strong>Thank you!</strong><br>This is a demo request only. No information was sent or saved, and no appointment has been booked. The real website will connect to the shop's approved email after authorization.</div>
+<p class="form-note">Sample form only. Do not enter real personal information. No appointment is booked through this demo.</p>
+</form>
+</div>
+</section>
 
-        <form class="form-card" id="appointmentForm">
-          <div class="form-grid">
-            <div class="field">
-              <label for="name">YOUR NAME *</label>
-              <input id="name" name="name" type="text" placeholder="Full name" required>
-            </div>
-            <div class="field">
-              <label for="phone">PHONE NUMBER *</label>
-              <input id="phone" name="phone" type="tel" placeholder="(555) 555-5555" required>
-            </div>
-            <div class="field">
-              <label for="vehicle">VEHICLE YEAR *</label>
-              <input id="vehicle" name="vehicle" type="text" placeholder="Example: 2018" required>
-            </div>
-            <div class="field">
-              <label for="make">MAKE & MODEL *</label>
-              <input id="make" name="make" type="text" placeholder="Example: Toyota Camry" required>
-            </div>
-            <div class="field full">
-              <label for="service">SERVICE NEEDED *</label>
-              <select id="service" name="service" required>
-                <option value="">Select a service</option>
-                <option>General Repair</option>
-                <option>Oil Change</option>
-                <option>Brake Service</option>
-                <option>Diagnostics</option>
-                <option>Auto Body Repair</option>
-                <option>Paint Services</option>
-                <option>Other / Not Sure</option>
-              </select>
-            </div>
-            <div class="field full">
-              <label for="date">PREFERRED DATE</label>
-              <input id="date" name="date" type="date">
-            </div>
-            <div class="field full">
-              <label for="message">DESCRIBE THE ISSUE</label>
-              <textarea id="message" name="message" placeholder="Tell us what's happening with your vehicle..."></textarea>
-            </div>
-          </div>
-          <button class="btn" type="submit" style="width:100%">SUBMIT DEMO REQUEST</button>
-          <div class="success" id="successMessage" role="status">
-            <strong>Demo request received!</strong><br>
-            This is only a website preview. No information was sent or saved, and no appointment has been booked.
-          </div>
-          <p class="form-note">Demo only. Do not enter real personal information. A live form will be connected to the shop after approval.</p>
-        </form>
-      </div>
-    </section>
+<section class="section" id="gallery">
+<div class="heading">
+<div class="eyebrow">Our Photos</div>
+<h2>INSIDE BROADWAY AUTO</h2>
+<p>Photos supplied for this website preview. The owner can approve the final gallery before launch.</p>
+</div>
+<div class="gallery">
+<figure><img src="Repair1.jpeg" alt="Automotive repair photo one"><figcaption>Automotive Repair</figcaption></figure>
+<figure><img src="Repair2.jpeg" alt="Automotive repair photo two"><figcaption>Shop Work</figcaption></figure>
+<figure><img src="Service1.jpeg" alt="Automotive service photo"><figcaption>Automotive Service</figcaption></figure>
+<figure><img src="Cars.jpeg" alt="Car photo"><figcaption>Automotive Gallery</figcaption></figure>
+<figure><img src="Classic_car.jpeg" alt="Classic car photo"><figcaption>Classic Cars</figcaption></figure>
+<figure><img src="Logo.jpeg" alt="Broadway Auto logo"><figcaption>Broadway Auto</figcaption></figure>
+</div>
+</section>
 
-    <section class="section" id="gallery">
-      <div class="section-heading">
-        <div class="eyebrow">Inside The Shop</div>
-        <h2>SHOP GALLERY</h2>
-        <p>Sample automotive images for the website preview. These can be replaced with real photos of the shop and its work.</p>
-      </div>
-      <div class="gallery">
-        <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=80" alt="Automotive repair shop">
-        <img src="https://images.unsplash.com/photo-1613214150384-1f4d7e4f6a3b?auto=format&fit=crop&w=700&q=80" alt="Vehicle engine">
-        <img src="https://images.unsplash.com/photo-1599256872237-5dcc0fbe9668?auto=format&fit=crop&w=700&q=80" alt="Mechanic working on a vehicle">
-      </div>
-    </section>
+<section class="band" id="contact">
+<div class="section">
+<div class="heading">
+<div class="eyebrow">Find The Shop</div>
+<h2>CONTACT & LOCATION</h2>
+<p>Draft business details shown for this sample. Please confirm these details with the owner before publishing an official website.</p>
+</div>
+<div class="contact">
+<div>
+<h3>Broadway Auto & AutoBody Repair</h3>
+<p>401 S Broadway<br>Turlock, CA 95380</p>
+<p><a href="tel:+12096348890">(209) 634-8890</a></p>
+<p><a href="mailto:broadwayautocenter@sbcglobal.net">broadwayautocenter@sbcglobal.net</a></p>
+<a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=401+S+Broadway+Turlock+CA+95380">GET DIRECTIONS ↗</a>
+</div>
+<div>
+<h3>NEED HELP WITH YOUR VEHICLE?</h3>
+<p>Contact the shop directly or send an appointment request. The shop can follow up to discuss availability and next steps.</p>
+<a class="btn" href="#appointment">REQUEST APPOINTMENT</a>
+</div>
+</div>
+</div>
+</section>
+</main>
 
-    <section class="section" id="contact">
-      <div class="section-heading">
-        <div class="eyebrow">Find Us</div>
-        <h2>CONTACT & LOCATION</h2>
-        <p>Draft business contact details shown for this sample. Confirm all information with the business owner before publishing an official site.</p>
-      </div>
-      <div class="contact-box">
-        <div>
-          <h3>Broadway Auto & AutoBody Repair</h3>
-          <p>401 S Broadway<br>Turlock, CA 95380</p>
-          <p><a href="tel:+12096348890">(209) 634-8890</a></p>
-          <p><a href="mailto:broadwayautocenter@sbcglobal.net">broadwayautocenter@sbcglobal.net</a></p>
-        </div>
-        <div>
-          <h3>Ready to get started?</h3>
-          <p>Use the appointment request form to preview how customers could contact the shop through the website.</p>
-          <a class="btn" href="#appointment">REQUEST APPOINTMENT</a>
-        </div>
-      </div>
-    </section>
-  </main>
+<footer>
+<strong>BROADWAY AUTO & AUTOBODY REPAIR · TURLOCK, CA</strong><br>
+Unofficial sample website preview. Not an official business website.<br>
+© <span id="yearNow"></span> Website concept
+</footer>
 
-  <footer>
-    <div>BROADWAY AUTO & AUTOBODY REPAIR · TURLOCK, CA</div>
-    <p>Unofficial sample website demo. Not an official business website.</p>
-    <p>© <span id="year"></span> Sample Website Preview</p>
-  </footer>
+<a class="btn mobile" href="#appointment">REQUEST APPOINTMENT</a>
 
-  <a class="btn mobile-cta" href="#appointment">REQUEST APPOINTMENT</a>
-
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    const dateInput = document.getElementById('date');
-    const today = new Date();
-    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
-      .toISOString().split('T')[0];
-    dateInput.min = localToday;
-
-    document.getElementById('appointmentForm').addEventListener('submit', function(event) {
-      event.preventDefault();
-
-      if (!this.reportValidity()) return;
-
-      document.getElementById('successMessage').style.display = 'block';
-      document.getElementById('successMessage').scrollIntoView({
-        behavior: 'smooth',
-        block: 'nearest'
-      });
-    });
-  </script>
+<script>
+document.getElementById('yearNow').textContent=new Date().getFullYear();
+const dateField=document.getElementById('date');
+const now=new Date();
+dateField.min=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().split('T')[0];
+document.getElementById('appointmentForm').addEventListener('submit',function(e){
+e.preventDefault();
+if(!this.reportValidity())return;
+document.getElementById('success').style.display='block';
+document.getElementById('success').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+</script>
 </body>
 </html>
